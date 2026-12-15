@@ -10,10 +10,10 @@ The public demo preserves the original SVG sphere, blob animation, colors, typog
 
 ## Current implementation
 
-- The page is served statically; `api/chat.mjs` is a Vercel Node.js function that calls Groq. The API key stays server-side.
+- The page is served statically; `api/chat.mjs` and `api/transcribe.mjs` are Vercel Node.js functions that calls Groq. The API key stays server-side.
 - Conversations are isolated in each browser tab's memory. The application does not persist or log chat content. Sending shares text and recent conversation context with Groq; the provider's data policies still apply.
 - Messages are limited to 2,000 characters. Recent context is bounded and older/long messages may be shortened. The assistant has no browsing, device control, or external tools.
-- Dictation uses the browser's SpeechRecognition API where supported. Audio may go to the browser vendor's speech service; review the transcript before sending. Typed chat is available without a microphone. Speech playback uses the browser's available voices.
+- Dictation uses microphone recording through MediaRecorder, then Groq Whisper (`whisper-large-v3-turbo`) for transcription. Tap the microphone again or Stop to finish; recordings stop automatically after 30 seconds and must be under 2 MB. Audio is sent to Groq, is not saved by this application, and the transcript stays for review before sending to chat. Browser SpeechRecognition is no longer required. Typed chat is available without a microphone. Speech playback uses the browser's available voices.
 - Clear/New chat cancels a pending request and clears local conversation. Stop cancels waiting, dictation, or speech playback. Hiding the tab stops dictation and playback.
 - Model requests have server and browser timeouts. Missing keys, capacity/quota errors, unavailable services, and unsupported browser voice features get explicit messages rather than indefinite loading.
 
@@ -34,7 +34,7 @@ Node 22+ is sufficient; there are no runtime npm dependencies. To run the static
 ```sh
 node --check web/app.js
 node --check lib/chat.mjs
-node --test tests/chat.test.mjs
+node --test tests/*.test.mjs
 ```
 
 Tests mock Groq responses and cover validation, model requests, configuration secrecy, origin/method rejection, quotas, errors, and context trimming. Real inference and browser voice behavior need live testing after the deployment key is added.

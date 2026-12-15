@@ -118,15 +118,16 @@
       <p class="connection"><span id="dot"></span><strong id="connection">Checking availability…</strong> · <span id="model">Groq</span></p>
       <div class="messages" id="messages" role="log" aria-label="Conversation" aria-live="polite"><p id="welcome">Type a message or use the microphone. Dictated text stays here for review before sending.</p></div>
       <p id="dialog-status" role="status" aria-live="polite">Type a message or use the microphone.</p>
-      <form id="chat-form"><label for="prompt">Your message</label><textarea id="prompt" maxlength="2000" rows="3" required placeholder="Ask Wynn a question…"></textarea><div class="form-actions"><span id="length">0 / 2000</span><button type="button" id="clear">New chat</button><button type="submit" id="send">Send →</button></div></form>
+      <form id="chat-form"><label for="prompt">Your message</label><textarea id="prompt" maxlength="2000" rows="3" required placeholder="Ask Wynn a question…"></textarea><div class="form-actions"><span id="length">0 / 2000</span><button type="button" id="dialog-stop" disabled>Stop</button><button type="button" id="clear">New chat</button><button type="submit" id="send">Send →</button></div></form>
       <div class="voice-options"><label><input type="checkbox" id="auto-speak" checked> Speak replies</label><label for="voice">Voice</label><select id="voice"><option value="">Browser default</option></select></div>
       <p id="voice-note">Voice playback uses your browser's available voices.</p>
-      <details><summary>About this demo & privacy</summary><p>Text and recent conversation are sent to Groq. Chats stay in this tab's memory and are not stored by this application. Provider policies still apply. Older context may be shortened.</p><p>Dictation may send audio to your browser's speech service. Microphone access is optional. Review the transcript before sending.</p><p>Wynn has no web browsing or device-control tools. Check important answers.</p><p>Original interface and animations by the project creators credited below. <a href="https://github.com/PranjalMinocha/wynn.ai" target="_blank" rel="noreferrer">Source code ↗</a></p></details>
+      <details><summary>About this demo & privacy</summary><p>Text and recent conversation are sent to Groq. Chats stay in this tab's memory and are not stored by this application. Provider policies still apply. Older context may be shortened.</p><p>Dictation records up to 30 seconds and sends that audio to Groq Whisper for transcription when recording stops. Microphone access is optional. Audio is not saved by this application. Review the transcript before sending it to the chat model.</p><p>Wynn has no web browsing or device-control tools. Check important answers.</p><p>Original interface and animations by the project creators credited below. <a href="https://github.com/PranjalMinocha/wynn.ai" target="_blank" rel="noreferrer">Source code ↗</a></p></details>
       <span id="turn-count" hidden>0 messages</span>
     </dialog>
     <script src="/static/anime.min.js"></script>
     <script src="/static/main.js"></script>
     <script src="/context.js"></script>
+    <script src="/dictation.js"></script>
     <script src="/app.js"></script>
 </body>
 </html>
