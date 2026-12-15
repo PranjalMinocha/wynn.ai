@@ -1,5 +1,7 @@
 # Wynn.ai — Virtual Assistant
 
+**Live demo: [wynn-virtual-assistant.vercel.app](https://wynn-virtual-assistant.vercel.app/)**
+
 Wynn is a conversational assistant with typed chat, optional browser dictation, and spoken replies. The modern browser demo uses **Groq**, with `openai/gpt-oss-20b` as its default model. It replaces the original retired GPT-3 `text-davinci-001` integration.
 
 ## Original interface
