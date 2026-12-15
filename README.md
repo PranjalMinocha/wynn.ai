@@ -2,6 +2,10 @@
 
 Wynn is a conversational assistant with typed chat, optional browser dictation, and spoken replies. The modern browser demo uses **Groq**, with `openai/gpt-oss-20b` as its default model. It replaces the original retired GPT-3 `text-davinci-001` integration.
 
+## Original interface
+
+The public demo preserves the original SVG sphere, blob animation, colors, typography, microphone button and creator credits (Pranjal, Prince and Riya). Browser chat/transcripts and voice settings are in an optional dialog; the Groq migration does not replace the original design. Original visual assets remain in `static/` and are copied to `web/static/`.
+
 ## Current implementation
 
 - The page is served statically; `api/chat.mjs` is a Vercel Node.js function that calls Groq. The API key stays server-side.
