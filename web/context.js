@@ -1,0 +1,1 @@
+(function(root){function context(history){const messages=history.slice(-14).map(m=>({role:m.role,content:m.content.slice(0,2000)}));while(messages.reduce((n,m)=>n+m.content.length,0)>10000)messages.splice(0,2);return messages;}if(typeof module!=='undefined')module.exports={context};else root.WynnContext={context};})(typeof window==='undefined'?globalThis:window);
